@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-muted;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* ── Typography Scale ── */
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-medium;
+  }
+
+  h1 {
+    @apply text-display-lg md:text-display-xl;
+  }
+
+  h2 {
+    @apply text-display-md md:text-display-lg;
+  }
+
+  h3 {
+    @apply text-display-sm md:text-display-md;
+  }
+
+  h4 {
+    @apply text-xl md:text-display-sm;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  small {
+    @apply font-body text-sm text-foreground/60;
+  }
+
+  /* ── Selection ── */
+  ::selection {
+    @apply bg-primary/15 text-foreground;
+  }
+
+  /* ── Focus ring ── */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary/50;
+  }
+}
+
+@layer components {
+  /* Eyebrow text — small, uppercase, tracked out */
+  .eyebrow {
+    @apply font-body text-xs font-medium uppercase tracking-[0.2em] text-primary;
+  }
+
+  /* Rich text section spacing */
+  .rich-text > * + * {
+    @apply mt-4;
+  }
+
+  .rich-text > h2,
+  .rich-text > h3 {
+    @apply mt-10;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ── Respect OS reduced-motion preference ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
